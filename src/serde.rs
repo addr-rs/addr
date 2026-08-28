@@ -19,7 +19,7 @@ impl Serialize for domain::Name<'_> {
 }
 
 #[cfg(feature = "psl")]
-impl<'de> Deserialize<'de> for domain::Name<'de> {
+impl<'de: 'a, 'a> Deserialize<'de> for domain::Name<'a> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
@@ -42,7 +42,7 @@ impl Serialize for dns::Name<'_> {
 }
 
 #[cfg(feature = "psl")]
-impl<'de> Deserialize<'de> for dns::Name<'de> {
+impl<'de: 'a, 'a> Deserialize<'de> for dns::Name<'a> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
@@ -65,7 +65,7 @@ impl Serialize for email::Address<'_> {
 }
 
 #[cfg(feature = "psl")]
-impl<'de> Deserialize<'de> for email::Address<'de> {
+impl<'de: 'a, 'a> Deserialize<'de> for email::Address<'a> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
@@ -91,7 +91,7 @@ impl Serialize for email::Host<'_> {
     }
 }
 
-impl<'de> Deserialize<'de> for email::Host<'de> {
+impl<'de: 'a, 'a> Deserialize<'de> for email::Host<'a> {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: Deserializer<'de>,
